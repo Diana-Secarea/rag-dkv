@@ -176,3 +176,6 @@ Typical latency breakdown:
 - Redis-backed metrics: p50/p95/p99 for requests, LLM, and retrieval — `GET /api/v1/metrics`
 - Async pipeline throughout — supports multiple concurrent users
 - Sliding-window rate limiter shared across all uvicorn workers via Redis
+=======
+# rag-dkv
+RAG system for conversational chatbot for DKV mobility. Freelance project
