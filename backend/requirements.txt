@@ -1,0 +1,58 @@
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20        # file upload support
+
+# ── Configuration & validation ────────────────────────────────────────────────
+pydantic==2.10.6
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# ── LLM ───────────────────────────────────────────────────────────────────────
+anthropic==0.45.0
+openai>=1.35.0
+
+# ── Embeddings ────────────────────────────────────────────────────────────────
+# text-embedding-3-large via OpenAI API (openai package listed under LLM above)
+
+# ── Vector store ──────────────────────────────────────────────────────────────
+qdrant-client>=1.9.0
+fastembed>=0.3.0                # BM25 sparse vectors for hybrid search
+
+# ── Document processing ───────────────────────────────────────────────────────
+pdfplumber==0.11.4              # PDF text + table extraction
+PyMuPDF==1.25.3                 # PDF image extraction & metadata (imported as fitz)
+python-docx==1.1.2              # DOCX processing
+beautifulsoup4==4.12.3          # HTML processing
+lxml==5.3.1                     # fast HTML/XML parser backend for BS4
+html2text==2024.2.26            # HTML → clean markdown text
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+structlog==24.4.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+httpx==0.28.1                   # async HTTP client (used in health checks, crawling)
+aiofiles==24.1.0                # async file I/O
+langdetect==1.0.9               # language detection for response routing
+tiktoken>=0.7.0                 # token counting
+
+# ── kg-pipeline: unstructured.io (alternative approach) ──────────────────────
+unstructured[pdf,docx,html,image]>=0.13.0  # format extras pull correct deps
+
+# ── kg-pipeline: advanced document processing ─────────────────────────────────
+docling>=2.5.0                  # ML visual layout detection for PDF/DOCX/PPTX
+pytesseract>=0.3.10             # OCR engine wrapper for JPG/PNG
+Pillow>=10.0.0                  # image reading for OCR
+boto3>=1.34.0                   # S3 client for OCR result caching
+
+# ── Auth ──────────────────────────────────────────────────────────────────────
+PyJWT>=2.8.0                    # JWT signing / verification
+bcrypt>=4.0.0                   # bcrypt password hashing (used directly, not via passlib)
+
+# ── Redis ─────────────────────────────────────────────────────────────────────
+redis[asyncio]>=5.0.0           # async Redis client: sessions, rate limiting, metrics
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+ragas>=0.2.0                    # RAG pipeline quality metrics (faithfulness, relevancy, etc.)
+datasets>=2.14.0                # HuggingFace datasets, required by ragas
+langchain-openai>=0.1.0         # OpenAI evaluator LLM used by ragas internally
